@@ -215,3 +215,11 @@ frontend/  Next.js + React + TypeScript + Tailwind (app/, components/, lib/)
 eval/      run_eval.py, results.json, REPORT.md
 docker-compose.yml · .github/workflows/ci.yml
 ```
+
+## Live demo (Vercel)
+
+Single-project Vercel deployment (Next.js frontend + FastAPI as a
+Python serverless function) is prepared and documented in
+[`DEPLOY-VERCEL.md`](DEPLOY-VERCEL.md). The live demo serves
+**synthetic sample data only**; state is ephemeral and resets on
+cold starts/redeploys — do not enter real invoices.

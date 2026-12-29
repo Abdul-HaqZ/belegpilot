@@ -15,7 +15,17 @@ from datetime import datetime, timezone
 from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./belegpilot.db")
+def _default_database_url() -> str:
+    # On Vercel only /tmp is writable and it is ephemeral per function
+    # instance: demo state resets on cold starts/redeploys (by design for
+    # the synthetic-data demo; set DATABASE_URL to a hosted Postgres for
+    # anything persistent). Local/Docker behaviour is unchanged.
+    if os.getenv("VERCEL"):
+        return "sqlite:////tmp/belegpilot.db"
+    return "sqlite:///./belegpilot.db"
+
+
+DATABASE_URL = os.getenv("DATABASE_URL") or _default_database_url()
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=connect_args)
