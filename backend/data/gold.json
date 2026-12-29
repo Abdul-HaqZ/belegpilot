@@ -1,0 +1,346 @@
+[
+  {
+    "file": "sample-01.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Müller Bürobedarf GmbH",
+      "supplier_address": "Torstraße 140, 10119 Berlin",
+      "customer_name": "Kanzlei Beispiel & Partner",
+      "invoice_number": "RE-2026-0101",
+      "invoice_date": "2026-01-12",
+      "due_date": "2026-01-26",
+      "iban": "DE05370400440001000137",
+      "discount_amount": 0.0,
+      "net_amount": 487.0,
+      "vat_rate": 19.0,
+      "vat_amount": 92.53,
+      "gross_amount": 579.53,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-02.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Gebäudereinigung Klarsicht e.K.",
+      "supplier_address": "Am Sandberg 7, 50667 Köln",
+      "customer_name": "Hausverwaltung Musterstadt GmbH",
+      "invoice_number": "2026/0042",
+      "invoice_date": "2026-01-15",
+      "due_date": "2026-01-29",
+      "iban": "DE89370400440001000274",
+      "discount_amount": 0.0,
+      "net_amount": 1090.0,
+      "vat_rate": 19.0,
+      "vat_amount": 207.1,
+      "gross_amount": 1297.1,
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "sample-03.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Buchhandlung Seitenblick GmbH",
+      "supplier_address": "Marktplatz 3, 72070 Tübingen",
+      "customer_name": "Stadtbibliothek Beispielhausen",
+      "invoice_number": "RB-8841",
+      "invoice_date": "2026-02-02",
+      "due_date": "2026-03-04",
+      "iban": "DE76370400440001000411",
+      "discount_amount": 0.0,
+      "net_amount": 809.1,
+      "vat_rate": 7.0,
+      "vat_amount": 56.64,
+      "gross_amount": 865.74,
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "sample-04.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "IT-Systemhaus Nordlicht GmbH",
+      "supplier_address": "Hafenstraße 22, 20457 Hamburg",
+      "customer_name": "Logistik Beispiel GmbH",
+      "invoice_number": "INV-2026-117",
+      "invoice_date": "2026-02-05",
+      "due_date": "2026-02-19",
+      "iban": "DE63370400440001000548",
+      "discount_amount": 66.94,
+      "net_amount": 1271.76,
+      "vat_rate": 19.0,
+      "vat_amount": 241.63,
+      "gross_amount": 1513.39,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-05.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Bäckerei Krümel & Sohn",
+      "supplier_address": "Hauptstraße 58, 01067 Dresden",
+      "customer_name": "Café Sonnenschein",
+      "invoice_number": "2026-009",
+      "invoice_date": "2026-02-09",
+      "due_date": "2026-02-16",
+      "iban": "DE50370400440001000685",
+      "discount_amount": 0.0,
+      "net_amount": 340.5,
+      "vat_rate": 7.0,
+      "vat_amount": 23.84,
+      "gross_amount": 364.34,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-06.txt",
+    "synthetic": true,
+    "planted_error": "gross_mismatch",
+    "expected_issue_codes": [
+      "gross_mismatch"
+    ],
+    "fields": {
+      "supplier_name": "Elektro Voltmann GmbH",
+      "supplier_address": "Industrieweg 9, 44135 Dortmund",
+      "customer_name": "Wohnungsbau Beispiel eG",
+      "invoice_number": "RE26-0311",
+      "invoice_date": "2026-02-16",
+      "due_date": "2026-03-02",
+      "iban": "DE37370400440001000822",
+      "discount_amount": 0.0,
+      "net_amount": 1433.5,
+      "vat_rate": 19.0,
+      "vat_amount": 272.37,
+      "gross_amount": 1730.87,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-07.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Praxisbedarf Sanitas GmbH",
+      "supplier_address": "Klinikstraße 4, 80331 München",
+      "customer_name": "Arztpraxis Dr. Beispiel",
+      "invoice_number": "S-2026-2210",
+      "invoice_date": "2026-02-20",
+      "due_date": "2026-03-06",
+      "iban": "DE24370400440001000959",
+      "discount_amount": 0.0,
+      "net_amount": 342.4,
+      "vat_rate": 19.0,
+      "vat_amount": 65.06,
+      "gross_amount": 407.46,
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "sample-08.txt",
+    "synthetic": true,
+    "planted_error": "vat_mismatch",
+    "expected_issue_codes": [
+      "vat_mismatch"
+    ],
+    "fields": {
+      "supplier_name": "Spedition Fernweh GmbH",
+      "supplier_address": "Güterbahnhof 12, 90402 Nürnberg",
+      "customer_name": "Handelshaus Beispiel KG",
+      "invoice_number": "FR-2026-077",
+      "invoice_date": "2026-03-02",
+      "due_date": "2026-03-16",
+      "iban": "DE11370400440001001096",
+      "discount_amount": 0.0,
+      "net_amount": 685.0,
+      "vat_rate": 19.0,
+      "vat_amount": 142.55,
+      "gross_amount": 827.55,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-09.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Gärtnerei Grünblick",
+      "supplier_address": "Feldweg 1, 79104 Freiburg",
+      "customer_name": "Hotel Beispielhof",
+      "invoice_number": "GG-2026-15",
+      "invoice_date": "2026-03-06",
+      "due_date": "2026-03-16",
+      "iban": "DE95370400440001001233",
+      "discount_amount": 0.0,
+      "net_amount": 728.0,
+      "vat_rate": 7.0,
+      "vat_amount": 50.96,
+      "gross_amount": 778.96,
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "sample-10.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Softwareatelier Pixelwerk GmbH",
+      "supplier_address": "Kreuzbergstraße 30, 10965 Berlin",
+      "customer_name": "Start-up Beispiel GmbH",
+      "invoice_number": "PW-2026-031",
+      "invoice_date": "2026-03-10",
+      "due_date": "2026-03-24",
+      "iban": "DE82370400440001001370",
+      "discount_amount": 348.0,
+      "net_amount": 3132.0,
+      "vat_rate": 19.0,
+      "vat_amount": 595.08,
+      "gross_amount": 3727.08,
+      "line_item_count": 2
+    }
+  },
+  {
+    "file": "sample-11.txt",
+    "synthetic": true,
+    "planted_error": "iban_invalid",
+    "expected_issue_codes": [
+      "iban_invalid"
+    ],
+    "fields": {
+      "supplier_name": "Autohaus Geschwindigkeit GmbH",
+      "supplier_address": "Rennweg 88, 70565 Stuttgart",
+      "customer_name": "Fuhrpark Beispiel GmbH",
+      "invoice_number": "AH-99120",
+      "invoice_date": "2026-03-13",
+      "due_date": "2026-03-27",
+      "iban": "DE69370400440001001508",
+      "discount_amount": 0.0,
+      "net_amount": 840.9,
+      "vat_rate": 19.0,
+      "vat_amount": 159.77,
+      "gross_amount": 1000.67,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-12.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Catering Feinschmecker GmbH",
+      "supplier_address": "Genussweg 5, 60311 Frankfurt am Main",
+      "customer_name": "Firma Beispiel Events",
+      "invoice_number": "CF-2026-204",
+      "invoice_date": "2026-03-18",
+      "due_date": "2026-04-01",
+      "iban": "DE56370400440001001644",
+      "discount_amount": 0.0,
+      "net_amount": 1856.0,
+      "vat_rate": 19.0,
+      "vat_amount": 352.64,
+      "gross_amount": 2208.64,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-13.txt",
+    "synthetic": true,
+    "planted_error": "line_sum_mismatch",
+    "expected_issue_codes": [
+      "line_sum_mismatch"
+    ],
+    "fields": {
+      "supplier_name": "Druckerei Farbenfroh e.K.",
+      "supplier_address": "Papiergasse 2, 04109 Leipzig",
+      "customer_name": "Verein Beispielkultur e.V.",
+      "invoice_number": "DF-2026-66",
+      "invoice_date": "2026-03-23",
+      "due_date": "2026-04-13",
+      "iban": "DE43370400440001001781",
+      "discount_amount": 0.0,
+      "net_amount": 459.9,
+      "vat_rate": 19.0,
+      "vat_amount": 87.38,
+      "gross_amount": 547.28,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-14.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Heizung & Sanitär Warmbad GmbH",
+      "supplier_address": "Rohrstraße 17, 30159 Hannover",
+      "customer_name": "Familie Beispiel",
+      "invoice_number": "HS-2026-118",
+      "invoice_date": "2026-03-27",
+      "due_date": "2026-04-10",
+      "iban": "DE30370400440001001918",
+      "discount_amount": 0.0,
+      "net_amount": 252.6,
+      "vat_rate": 19.0,
+      "vat_amount": 47.99,
+      "gross_amount": 300.59,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-15.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Landwirtschaft Hof Sonnenfeld",
+      "supplier_address": "Ackerweg 3, 99084 Erfurt",
+      "customer_name": "Bioladen Beispiel",
+      "invoice_number": "HSF-2026-04",
+      "invoice_date": "2026-04-01",
+      "due_date": "2026-04-15",
+      "iban": "DE17370400440001002055",
+      "discount_amount": 0.0,
+      "net_amount": 561.6,
+      "vat_rate": 7.0,
+      "vat_amount": 39.31,
+      "gross_amount": 600.91,
+      "line_item_count": 3
+    }
+  },
+  {
+    "file": "sample-16.txt",
+    "synthetic": true,
+    "planted_error": null,
+    "expected_issue_codes": [],
+    "fields": {
+      "supplier_name": "Beratung Klartext GmbH",
+      "supplier_address": "Strategieallee 1, 10115 Berlin",
+      "customer_name": "Mittelstand Beispiel GmbH",
+      "invoice_number": "BK-2026-009",
+      "invoice_date": "2026-04-07",
+      "due_date": "2026-04-21",
+      "iban": "DE04370400440001002192",
+      "discount_amount": 0.0,
+      "net_amount": 3300.0,
+      "vat_rate": 19.0,
+      "vat_amount": 627.0,
+      "gross_amount": 3927.0,
+      "line_item_count": 3
+    }
+  }
+]

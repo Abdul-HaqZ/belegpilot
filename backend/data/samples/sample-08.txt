@@ -1,0 +1,23 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Spedition Fernweh GmbH
+Güterbahnhof 12
+90402 Nürnberg
+
+Kunde: Handelshaus Beispiel KG
+
+Rechnungsnummer: FR-2026-077
+Rechnungsdatum: 02.03.2026
+Fälligkeitsdatum: 16.03.2026
+
+Bezeichnung            Menge   Einzelpreis   Gesamt
+Transport München–Nürnberg, 2 Palett    1   385,00   385,00
+Transport Nürnberg–Würzburg, 1 Palet    1   210,00   210,00
+Standgeld je angefangene Stunde         2   45,00   90,00
+
+Zwischensumme: 685,00 €
+Nettobetrag: 685,00 €
+MwSt. 19%: 142,55 €
+Bruttobetrag: 827,55 €
+
+Zahlbar ohne Abzug bis zum Fälligkeitsdatum
+IBAN: DE11 3704 0044 0001 0010 96

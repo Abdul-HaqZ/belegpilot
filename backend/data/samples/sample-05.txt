@@ -1,0 +1,23 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Bäckerei Krümel & Sohn
+Hauptstraße 58
+01067 Dresden
+
+Rechnung an: Café Sonnenschein
+
+Rechnungsnummer: 2026-009
+Rechnungsdatum: 09.02.2026
+Fälligkeitsdatum: 16.02.2026
+
+Positionen:
+40 x Roggenmischbrot 1 kg à 3,80 € = 152,00 €
+60 x Croissant, Butter à 1,60 € = 96,00 €
+5 x Käsekuchen, ganz à 18,50 € = 92,50 €
+
+Zwischensumme: 340,50 €
+Nettobetrag: 340,50 €
+MwSt. 7%: 23,84 €
+Bruttobetrag: 364,34 €
+
+Zahlungsziel: 7 Tage netto
+IBAN: DE50 3704 0044 0001 0006 85

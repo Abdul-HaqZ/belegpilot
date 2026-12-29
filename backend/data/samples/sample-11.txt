@@ -1,0 +1,22 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Autohaus Geschwindigkeit GmbH
+Rennweg 88
+70565 Stuttgart
+rechnung@autohaus-beispiel.de
+
+Rechnung an: Fuhrpark Beispiel GmbH
+
+Rechnungs-Nr.: AH-99120
+Datum: 13.03.2026
+Fällig am: 27.03.2026
+
+1. Inspektion Fahrzeugflotte, Fahrzeug 1 – 1 Stk. x 349,00 € … 349,00 €
+2. Bremsbeläge vorne, Satz – 2 Stk. x 129,95 € … 259,90 €
+3. Motoröl 5W-30, Liter – 16 Stk. x 14,50 € … 232,00 €
+
+Summe netto: 840,90 €
+Mehrwertsteuer (19%): 159,77 €
+Rechnungsbetrag: 1.000,67 €
+
+Zahlungsziel: 14 Tage netto
+IBAN: DE69 3704 0044 0001 0015 08

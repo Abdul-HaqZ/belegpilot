@@ -1,0 +1,22 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Landwirtschaft Hof Sonnenfeld
+Ackerweg 3
+99084 Erfurt
+rechnung@landwirtschaft-beispiel.de
+
+Rechnung an: Bioladen Beispiel
+
+Rechnungs-Nr.: HSF-2026-04
+Datum: 01.04.2026
+Fällig am: 15.04.2026
+
+1. Kartoffeln, festkochend, 25-kg-Sack – 8 Stk. x 21,00 € … 168,00 €
+2. Eier, Freilandhaltung, 10er-Pack – 60 Stk. x 3,40 € … 204,00 €
+3. Honig, 500-g-Glas – 24 Stk. x 7,90 € … 189,60 €
+
+Summe netto: 561,60 €
+Mehrwertsteuer (7%): 39,31 €
+Rechnungsbetrag: 600,91 €
+
+Zahlungsziel: 14 Tage netto
+IBAN: DE17 3704 0044 0001 0020 55

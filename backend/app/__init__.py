@@ -1,0 +1,1 @@
+"""BelegPilot backend application package."""

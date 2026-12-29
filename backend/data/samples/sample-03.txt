@@ -1,0 +1,21 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Buchhandlung Seitenblick GmbH
+Marktplatz 3
+72070 Tübingen
+rechnung@buchhandlung-beispiel.de
+
+Rechnung an: Stadtbibliothek Beispielhausen
+
+Rechnungs-Nr.: RB-8841
+Datum: 02.02.2026
+Fällig am: 04.03.2026
+
+1. Fachbuch: Einführung in die Buchhaltung – 12 Stk. x 34,95 € … 419,40 €
+2. Kinderbuch: Der kleine Drache – 30 Stk. x 12,99 € … 389,70 €
+
+Summe netto: 809,10 €
+Mehrwertsteuer (7%): 56,64 €
+Rechnungsbetrag: 865,74 €
+
+Zahlungsziel: 30 Tage netto
+IBAN: DE76 3704 0044 0001 0004 11

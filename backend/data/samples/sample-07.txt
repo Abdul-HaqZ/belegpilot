@@ -1,0 +1,21 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Praxisbedarf Sanitas GmbH
+Klinikstraße 4
+80331 München
+rechnung@praxisbedarf-beispiel.de
+
+Rechnung an: Arztpraxis Dr. Beispiel
+
+Rechnungs-Nr.: S-2026-2210
+Datum: 20.02.2026
+Fällig am: 06.03.2026
+
+1. Einmalhandschuhe Nitril, Gr. M (100 Stk.) – 20 Stk. x 8,90 € … 178,00 €
+2. Desinfektionsmittel 5 l – 6 Stk. x 27,40 € … 164,40 €
+
+Summe netto: 342,40 €
+Mehrwertsteuer (19%): 65,06 €
+Rechnungsbetrag: 407,46 €
+
+Zahlungsziel: 14 Tage netto
+IBAN: DE24 3704 0044 0001 0009 59

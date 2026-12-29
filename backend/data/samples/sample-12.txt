@@ -1,0 +1,23 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Catering Feinschmecker GmbH
+Genussweg 5
+60311 Frankfurt am Main
+
+Kunde: Firma Beispiel Events
+
+Rechnungsnummer: CF-2026-204
+Rechnungsdatum: 18.03.2026
+Fälligkeitsdatum: 01.04.2026
+
+Bezeichnung            Menge   Einzelpreis   Gesamt
+Buffet für 40 Personen                  40   28,50   1.140,00
+Getränkepauschale je Person             40   9,90   396,00
+Servicepersonal (Stunde)                10   32,00   320,00
+
+Zwischensumme: 1.856,00 €
+Nettobetrag: 1.856,00 €
+MwSt. 19%: 352,64 €
+Bruttobetrag: 2.208,64 €
+
+Zahlbar ohne Abzug bis zum Fälligkeitsdatum
+IBAN: DE56 3704 0044 0001 0016 44

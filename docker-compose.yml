@@ -1,0 +1,29 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      # SQLite in a named volume for the MVP. For PostgreSQL, set e.g.
+      # DATABASE_URL=postgresql+psycopg://belegpilot:secret@db:5432/belegpilot
+      # and add a postgres service + psycopg to backend/requirements.txt.
+      DATABASE_URL: sqlite:////data/belegpilot.db
+      BELEGPILOT_SEED_SAMPLES: "1"
+      FRONTEND_ORIGIN: http://localhost:3000
+      # Optional local LLM extraction (Ollama on the host):
+      # BELEGPILOT_OLLAMA_URL: http://host.docker.internal:11434
+      # BELEGPILOT_OLLAMA_MODEL: qwen2.5
+    volumes:
+      - belegpilot-data:/data
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  belegpilot-data:

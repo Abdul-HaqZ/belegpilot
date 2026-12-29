@@ -1,0 +1,24 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+IT-Systemhaus Nordlicht GmbH
+Hafenstraße 22
+20457 Hamburg
+
+Kunde: Logistik Beispiel GmbH
+
+Rechnungsnummer: INV-2026-117
+Rechnungsdatum: 05.02.2026
+Fälligkeitsdatum: 19.02.2026
+
+Bezeichnung            Menge   Einzelpreis   Gesamt
+Managed-Service-Pauschale Februar       1   499,00   499,00
+Arbeitsplatz-Einrichtung (Stunde)       6   95,00   570,00
+SSD 1 TB NVMe                           3   89,90   269,70
+
+Zwischensumme: 1.338,70 €
+Rabatt 5%: -66,94 €
+Nettobetrag: 1.271,76 €
+MwSt. 19%: 241,63 €
+Bruttobetrag: 1.513,39 €
+
+Zahlbar ohne Abzug bis zum Fälligkeitsdatum
+IBAN: DE63 3704 0044 0001 0005 48

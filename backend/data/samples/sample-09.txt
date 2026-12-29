@@ -1,0 +1,22 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Gärtnerei Grünblick
+Feldweg 1
+79104 Freiburg
+
+Rechnung an: Hotel Beispielhof
+
+Rechnungsnummer: GG-2026-15
+Rechnungsdatum: 06.03.2026
+Fälligkeitsdatum: 16.03.2026
+
+Positionen:
+1 x Frühjahrsbepflanzung Terrasse à 620,00 € = 620,00 €
+24 x Kräuterpflanzen sortiert à 4,50 € = 108,00 €
+
+Zwischensumme: 728,00 €
+Nettobetrag: 728,00 €
+MwSt. 7%: 50,96 €
+Bruttobetrag: 778,96 €
+
+Zahlungsziel: 10 Tage netto
+IBAN: DE95 3704 0044 0001 0012 33

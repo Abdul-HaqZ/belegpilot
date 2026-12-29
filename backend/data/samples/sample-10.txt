@@ -1,0 +1,21 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Softwareatelier Pixelwerk GmbH
+Kreuzbergstraße 30 · 10965 Berlin
+
+RECHNUNG
+
+Kunde: Start-up Beispiel GmbH
+Rechnung Nr. PW-2026-031 vom 10.03.2026
+Zahlbar bis: 24.03.2026
+
+UX-Konzept und Wireframes (Tagessatz) | 3 | 720,00 € | 2.160,00 €
+Prototyp-Umsetzung (Stunde) | 12 | 110,00 € | 1.320,00 €
+
+Zwischensumme: 3.480,00 €
+Rabatt 10%: -348,00 €
+Nettobetrag: 3.132,00 €
+zzgl. Umsatzsteuer 19%: 595,08 €
+Gesamtbetrag: 3.727,08 €
+
+Zahlungsbedingungen: Zahlbar ohne Abzug bis zum Fälligkeitsdatum
+Bankverbindung IBAN DE82 3704 0044 0001 0013 70

@@ -1,0 +1,23 @@
+[SYNTHETISCHE DEMO-RECHNUNG – alle Angaben erfunden]
+Müller Bürobedarf GmbH
+Torstraße 140
+10119 Berlin
+
+Rechnung an: Kanzlei Beispiel & Partner
+
+Rechnungsnummer: RE-2026-0101
+Rechnungsdatum: 12.01.2026
+Fälligkeitsdatum: 26.01.2026
+
+Positionen:
+10 x Druckerpapier A4, 80 g (Karton) à 24,90 € = 249,00 €
+4 x Tonerpatrone schwarz, kompatibel à 39,50 € = 158,00 €
+25 x Ordner Rückenbreite 8 cm, blau à 3,20 € = 80,00 €
+
+Zwischensumme: 487,00 €
+Nettobetrag: 487,00 €
+MwSt. 19%: 92,53 €
+Bruttobetrag: 579,53 €
+
+Zahlungsziel: 14 Tage netto
+IBAN: DE05 3704 0044 0001 0001 37
