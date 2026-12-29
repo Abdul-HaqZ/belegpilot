@@ -1,3 +1,6 @@
-# Vercel Python runtime installs dependencies from the project root.
-# Single source of truth stays in backend/requirements.txt (Docker/local).
--r backend/requirements.txt
+# Vercel Python runtime dependencies (mirrors backend/requirements.txt; keep in sync)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+sqlalchemy>=2.0
+python-multipart>=0.0.9
