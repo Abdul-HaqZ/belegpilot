@@ -7,8 +7,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { LangSwitcher, useLang } from "@/lib/i18n";
 import {
-  FIELD_LABELS, NUMERIC_FIELDS,
+  NUMERIC_FIELDS,
   type AuditEntry, type Invoice, type InvoiceSummary, type Sample,
 } from "@/lib/types";
 
@@ -18,19 +19,19 @@ const STATUS_STYLES: Record<string, string> = {
   approved: "bg-sky-100 text-sky-800",
 };
 
-function StatusBadge({ status }: { status: string }) {
+function StatusBadge({ status, label }: { status: string; label: string }) {
   return (
     <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLES[status] ?? "bg-slate-200"}`}>
-      {status.replace("_", " ")}
+      {label}
     </span>
   );
 }
 
-function ConfidenceBar({ value }: { value: number }) {
+function ConfidenceBar({ value, title }: { value: number; title: string }) {
   const pct = Math.round(value * 100);
   const colour = value >= 0.9 ? "bg-emerald-500" : value >= 0.8 ? "bg-amber-500" : "bg-red-500";
   return (
-    <div className="flex items-center gap-2" title={`Confidence ${pct}%`}>
+    <div className="flex items-center gap-2" title={title}>
       <div className="h-1.5 w-16 rounded bg-slate-200">
         <div className={`h-1.5 rounded ${colour}`} style={{ width: `${pct}%` }} />
       </div>
@@ -40,6 +41,7 @@ function ConfidenceBar({ value }: { value: number }) {
 }
 
 export default function ReviewApp() {
+  const { lang, setLang, t } = useLang();
   const [invoices, setInvoices] = useState<InvoiceSummary[]>([]);
   const [samples, setSamples] = useState<Sample[]>([]);
   const [selected, setSelected] = useState<Invoice | null>(null);
@@ -87,7 +89,7 @@ export default function ReviewApp() {
           await openInvoice(first.id, false);
         }
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Backend unreachable. Is FastAPI running on :8000?");
+        setError(e instanceof Error ? e.message : t.backendError);
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -99,7 +101,7 @@ export default function ReviewApp() {
     try {
       await fn();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong");
+      setError(e instanceof Error ? e.message : t.genericError);
     } finally {
       setBusy(false);
     }
@@ -162,26 +164,22 @@ export default function ReviewApp() {
   if (view === "welcome") {
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center p-4 sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">BelegPilot · live demo</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">{t.liveDemo}</p>
+          <LangSwitcher lang={lang} setLang={setLang} />
+        </div>
         <h1 className="mt-2 max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
-          German invoices, checked before they reach accounting.
+          {t.headline}
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-slate-600">
-          BelegPilot reads a supplier invoice, pulls out the fields that
-          matter, and checks the maths. Anything uncertain goes to a person,
-          not straight into the books.
+{t.intro}
         </p>
         <p className="mt-3 max-w-2xl text-slate-600">
-          Built for small German businesses and the accountants who clean up
-          after their paperwork.
+{t.audience}
         </p>
 
         <ol className="mt-8 grid gap-3 sm:grid-cols-3">
-          {[
-            ["1 · Read", "Paste or load an invoice. Fields and line items are extracted with a confidence score each."],
-            ["2 · Check", "Totals, VAT and IBAN are validated. Errors are flagged, not hidden."],
-            ["3 · Approve", "A reviewer corrects what is flagged and approves. Every change is logged."],
-          ].map(([title, body]) => (
+{t.steps.map(([title, body]) => (
             <li key={title} className="rounded-xl bg-white p-4 shadow-sm">
               <h2 className="font-semibold">{title}</h2>
               <p className="mt-1 text-sm text-slate-600">{body}</p>
@@ -189,33 +187,31 @@ export default function ReviewApp() {
           ))}
         </ol>
 
-        <section aria-label="Measured results" className="mt-6 rounded-xl bg-white p-4 shadow-sm sm:p-5">
-          <h2 className="font-semibold">How well it works</h2>
+        <section aria-label={t.resultsLabel} className="mt-6 rounded-xl bg-white p-4 shadow-sm sm:p-5">
+          <h2 className="font-semibold">{t.resultsTitle}</h2>
           <div className="mt-3 grid gap-4 sm:grid-cols-3">
-            <div><p className="text-2xl font-bold">92.7%</p><p className="text-sm text-slate-600">field accuracy on noisy, OCR-style invoice text</p></div>
-            <div><p className="text-2xl font-bold">4 of 4</p><p className="text-sm text-slate-600">planted errors caught, with no false alarms on the clean set</p></div>
-            <div><p className="text-2xl font-bold">21 tests</p><p className="text-sm text-slate-600">backend tests covering extraction, validation and review</p></div>
+            <div><p className="text-2xl font-bold">92.7%</p><p className="text-sm text-slate-600">{t.metric1}</p></div>
+            <div><p className="text-2xl font-bold">{t.metric2value}</p><p className="text-sm text-slate-600">{t.metric2}</p></div>
+            <div><p className="text-2xl font-bold">{t.metric3value}</p><p className="text-sm text-slate-600">{t.metric3}</p></div>
           </div>
           <p className="mt-3 text-xs text-slate-500">
-            Measured on 16 synthetic German invoices written for this project.
-            Clean text scores 100% — treat that as an upper bound, not a
-            promise. No production accuracy is claimed yet.
+{t.basis}
           </p>
         </section>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a href="#workspace" className="rounded-lg bg-slate-900 px-6 py-3 font-semibold text-white">
-            Open the demo workspace
+{t.openWorkspace}
           </a>
           <a href="https://github.com/Abdul-HaqZ/belegpilot" className="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold">
-            View the code
+{t.viewCode}
           </a>
         </div>
         <p className="mt-4 max-w-2xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
-          Synthetic sample data only. Demo state resets on cold starts — do
-          not enter real invoices.
+{t.syntheticNote}
         </p>
-        <footer className="mt-10 text-xs text-slate-500">Built by Abdul Haq Zulfiqar.</footer>
+        <p className="mt-2 text-xs text-slate-500">{t.sampleContentNote}</p>
+        <footer className="mt-10 text-xs text-slate-500">{t.builtBy}</footer>
       </main>
     );
   }
@@ -225,20 +221,20 @@ export default function ReviewApp() {
       <header className="sticky top-0 z-10 -mx-4 mb-6 border-b border-slate-200 bg-slate-100/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <a href="#" className="text-lg font-bold tracking-tight">BelegPilot</a>
-          <nav aria-label="Workspace" className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-slate-600">
-            <a className="hover:text-slate-900" href="#intake">New invoice</a>
-            <a className="hover:text-slate-900" href="#queue">Review queue</a>
-            <a className="hover:text-slate-900" href="#review">Review</a>
-            <a className="hover:text-slate-900" href="#">Overview</a>
+          <nav aria-label={t.workspaceLabel} className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-slate-600">
+            <a className="hover:text-slate-900" href="#intake">{t.navNew}</a>
+            <a className="hover:text-slate-900" href="#queue">{t.navQueue}</a>
+            <a className="hover:text-slate-900" href="#review">{t.navReview}</a>
+            <a className="hover:text-slate-900" href="#">{t.navOverview}</a>
           </nav>
           <p className="ml-auto text-sm text-slate-500">
-            {invoices.length} invoices · {needsReview} need review · {approved} approved
+            {t.counts(invoices.length, needsReview, approved)}
           </p>
+          <LangSwitcher lang={lang} setLang={setLang} />
         </div>
       </header>
       <p className="mb-6 max-w-3xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
-        Live demo — synthetic sample data only. State resets on cold
-        starts/redeploys; do not enter real invoices.
+{t.workspaceNote} {t.sampleContentNote}
       </p>
 
       {error && (
@@ -251,9 +247,9 @@ export default function ReviewApp() {
         {/* Intake + queue */}
         <section className="space-y-6" id="intake">
           <div className="rounded-xl bg-white p-4 shadow-sm">
-            <h2 className="mb-3 font-semibold">New invoice</h2>
+            <h2 className="mb-3 font-semibold">{t.navNew}</h2>
             <label className="mb-1 block text-sm text-slate-600" htmlFor="sample">
-              Load a synthetic sample
+              {t.loadSample}
             </label>
             <select
               id="sample"
@@ -264,13 +260,13 @@ export default function ReviewApp() {
                 if (sample) void loadSample(sample);
               }}
             >
-              <option value="" disabled>Choose sample…</option>
+              <option value="" disabled>{t.chooseSample}</option>
               {samples.map((s) => (
-                <option key={s.name} value={s.name}>{s.name} (synthetic)</option>
+                <option key={s.name} value={s.name}>{s.name} ({t.synthetic})</option>
               ))}
             </select>
             <label className="mb-1 block text-sm text-slate-600" htmlFor="paste">
-              …or paste invoice text
+              {t.pasteLabel}
             </label>
             <textarea
               id="paste"
@@ -285,10 +281,10 @@ export default function ReviewApp() {
                 disabled={busy || draftText.trim().length < 10}
                 onClick={() => void submitText()}
               >
-                Extract &amp; validate
+                {t.extract}
               </button>
               <label className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 font-semibold">
-                Upload .txt
+                {t.upload}
                 <input
                   type="file"
                   accept=".txt,text/plain"
@@ -301,12 +297,12 @@ export default function ReviewApp() {
               </label>
             </div>
             <p className="mt-2 text-xs text-slate-500">
-              PDF intake is a designed seam, not wired yet — the API says so honestly (415).
+              {t.pdfNote}
             </p>
           </div>
 
           <div className="scroll-mt-24 rounded-xl bg-white p-4 shadow-sm" id="queue">
-            <h2 className="mb-3 font-semibold">Review queue ({invoices.length})</h2>
+            <h2 className="mb-3 font-semibold">{t.queueTitle(invoices.length)}</h2>
             <ul className="space-y-2">
               {invoices.map((invoice) => (
                 <li key={invoice.id}>
@@ -320,15 +316,15 @@ export default function ReviewApp() {
                       <span className="truncate font-medium">
                         {invoice.supplier_name ?? invoice.source_name}
                       </span>
-                      <StatusBadge status={invoice.status} />
+                      <StatusBadge status={invoice.status} label={t.status[invoice.status] ?? invoice.status} />
                     </div>
                     <div className="mt-1 text-xs text-slate-500">
-                      {invoice.invoice_number ?? "no number"} ·{" "}
+                      {invoice.invoice_number ?? t.noNumber} ·{" "}
                       {invoice.gross_amount != null
                         ? `${invoice.gross_amount.toFixed(2)} €`
-                        : "no total"}
-                      {invoice.synthetic ? " · synthetic" : ""}
-                      {invoice.error_count > 0 ? ` · ${invoice.error_count} error(s)` : ""}
+                        : t.noTotal}
+                      {invoice.synthetic ? ` · ${t.synthetic}` : ""}
+                      {invoice.error_count > 0 ? ` · ${t.errors(invoice.error_count)}` : ""}
                     </div>
                   </button>
                 </li>
@@ -340,7 +336,7 @@ export default function ReviewApp() {
         {/* Detail / review */}
         <section className="scroll-mt-24 rounded-xl bg-white p-4 shadow-sm sm:p-6" id="review">
           {!selected ? (
-            <p className="text-slate-500">Select or create an invoice to review it.</p>
+            <p className="text-slate-500">{t.selectInvoice}</p>
           ) : (
             <>
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -350,34 +346,34 @@ export default function ReviewApp() {
                   </h2>
                   <p className="text-sm text-slate-500">
                     {selected.source_name}
-                    {selected.synthetic ? " · synthetic demo data" : ""}
+                    {selected.synthetic ? ` · ${t.syntheticDemoData}` : ""}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <StatusBadge status={selected.status} />
+                  <StatusBadge status={selected.status} label={t.status[selected.status] ?? selected.status} />
                   <label className="flex items-center gap-1 text-sm">
                     <input
                       type="checkbox"
                       checked={privacy}
                       onChange={(e) => togglePrivacy(e.target.checked)}
                     />
-                    Pseudonymise PII
+                    {t.pseudonymise}
                   </label>
                   <a className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold"
                      href={`/api/invoices/${selected.id}/export.json`}>
-                    Export JSON
+                    {t.exportJson}
                   </a>
                   <a className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold"
                      href={`/api/invoices/${selected.id}/export.xml`}
-                     title="Draft only — not certified XRechnung/ZUGFeRD">
-                    Export XML (draft)
+                     title={t.exportXmlTitle}>
+                    {t.exportXml}
                   </a>
                   <button
                     className="rounded-lg bg-emerald-600 px-4 py-1.5 font-semibold text-white disabled:opacity-50"
                     disabled={busy || selected.status === "approved"}
                     onClick={() => void approve()}
                   >
-                    Approve
+{t.approve}
                   </button>
                 </div>
               </div>
@@ -385,11 +381,11 @@ export default function ReviewApp() {
               {selected.issues.length > 0 && (
                 <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3">
                   <h3 className="mb-1 font-semibold text-amber-900">
-                    Validation flags ({selected.issues.length})
+                    {t.flagsTitle(selected.issues.length)}
                   </h3>
                   <ul className="list-inside list-disc text-sm text-amber-900">
                     {selected.issues.map((issue, i) => (
-                      <li key={i}><code>{issue.code}</code> — {issue.message}</li>
+                      <li key={i}><code>{issue.code}</code> — {t.issue(issue.code, issue.message)}</li>
                     ))}
                   </ul>
                 </div>
@@ -397,9 +393,9 @@ export default function ReviewApp() {
 
               <div className="grid gap-6 xl:grid-cols-2 [&>*]:min-w-0">
                 <div>
-                  <h3 className="mb-2 font-semibold">Extracted fields</h3>
+                  <h3 className="mb-2 font-semibold">{t.extractedFields}</h3>
                   <div className="space-y-3">
-                    {Object.entries(FIELD_LABELS).map(([field, label]) => {
+                    {Object.entries(t.fields).map(([field, label]) => {
                       const fv = selected.fields[field];
                       const flagged = issuesByField.has(field);
                       return (
@@ -408,7 +404,7 @@ export default function ReviewApp() {
                             <label className="text-sm font-medium" htmlFor={`field-${field}`}>
                               {label}
                             </label>
-                            {fv && <ConfidenceBar value={fv.confidence} />}
+                            {fv && <ConfidenceBar value={fv.confidence} title={t.confidence(Math.round(fv.confidence * 100))} />}
                           </div>
                           <div className="flex gap-2">
                             <input
@@ -422,12 +418,12 @@ export default function ReviewApp() {
                               disabled={busy || edits[field] === undefined}
                               onClick={() => void saveField(field)}
                             >
-                              Save
+{t.save}
                             </button>
                           </div>
                           {fv?.source && (
                             <p className="mt-1 truncate text-xs text-slate-500" title={fv.source}>
-                              Source ({fv.method}): {fv.source}
+                              {t.source} ({fv.method}): {fv.source}
                             </p>
                           )}
                         </div>
@@ -435,14 +431,14 @@ export default function ReviewApp() {
                     })}
                   </div>
 
-                  <h3 className="mb-2 mt-6 font-semibold">Line items</h3>
+                  <h3 className="mb-2 mt-6 font-semibold">{t.lineItems}</h3>
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b text-left text-slate-500">
-                        <th className="py-1 pr-2">Description</th>
-                        <th className="py-1 pr-2">Qty</th>
-                        <th className="py-1 pr-2">Unit</th>
-                        <th className="py-1">Total</th>
+                        <th className="py-1 pr-2">{t.colDescription}</th>
+                        <th className="py-1 pr-2">{t.colQty}</th>
+                        <th className="py-1 pr-2">{t.colUnit}</th>
+                        <th className="py-1">{t.colTotal}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -459,11 +455,11 @@ export default function ReviewApp() {
                 </div>
 
                 <div>
-                  <h3 className="mb-2 font-semibold">Source document</h3>
+                  <h3 className="mb-2 font-semibold">{t.sourceDocument}</h3>
                   <pre className="max-h-[720px] overflow-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 font-mono text-xs">
                     {selected.raw_text}
                   </pre>
-                  <h3 className="mb-2 mt-6 font-semibold">Audit log</h3>
+                  <h3 className="mb-2 mt-6 font-semibold">{t.auditLog}</h3>
                   <ul className="space-y-1 text-sm text-slate-600">
                     {audit.map((entry) => (
                       <li key={entry.id}>
@@ -472,7 +468,7 @@ export default function ReviewApp() {
                         {" "}· {entry.actor}
                       </li>
                     ))}
-                    {audit.length === 0 && <li>No entries yet.</li>}
+                    {audit.length === 0 && <li>{t.noEntries}</li>}
                   </ul>
                 </div>
               </div>
@@ -482,9 +478,7 @@ export default function ReviewApp() {
       </div>
 
       <footer className="mt-6 text-xs text-slate-500">
-        Synthetic demo data. The XML export is a draft, not certified
-        XRechnung/ZUGFeRD. Pseudonymisation is not anonymisation. Built by
-        Abdul Haq Zulfiqar.
+{t.footer}
       </footer>
     </main>
   );
