@@ -49,6 +49,18 @@ export default function ReviewApp() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [edits, setEdits] = useState<Record<string, string>>({});
+  const [view, setView] = useState<"welcome" | "workspace">("welcome");
+
+  useEffect(() => {
+    const sync = () => {
+      const hash = window.location.hash;
+      if (hash === "" || hash === "#") setView("welcome");
+      else setView("workspace");
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
 
   const refreshList = useCallback(async () => {
     setInvoices(await api.listInvoices());
@@ -144,22 +156,90 @@ export default function ReviewApp() {
     issuesByField.set(issue.field, [...(issuesByField.get(issue.field) ?? []), issue.message]);
   });
 
+  const needsReview = invoices.filter((i) => i.status === "needs_review").length;
+  const approved = invoices.filter((i) => i.status === "approved").length;
+
+  if (view === "welcome") {
+    return (
+      <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center p-4 sm:p-8">
+        <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">BelegPilot · live demo</p>
+        <h1 className="mt-2 max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
+          German invoices, checked before they reach accounting.
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-slate-600">
+          BelegPilot reads a supplier invoice, pulls out the fields that
+          matter, and checks the maths. Anything uncertain goes to a person,
+          not straight into the books.
+        </p>
+        <p className="mt-3 max-w-2xl text-slate-600">
+          Built for small German businesses and the accountants who clean up
+          after their paperwork.
+        </p>
+
+        <ol className="mt-8 grid gap-3 sm:grid-cols-3">
+          {[
+            ["1 · Read", "Paste or load an invoice. Fields and line items are extracted with a confidence score each."],
+            ["2 · Check", "Totals, VAT and IBAN are validated. Errors are flagged, not hidden."],
+            ["3 · Approve", "A reviewer corrects what is flagged and approves. Every change is logged."],
+          ].map(([title, body]) => (
+            <li key={title} className="rounded-xl bg-white p-4 shadow-sm">
+              <h2 className="font-semibold">{title}</h2>
+              <p className="mt-1 text-sm text-slate-600">{body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <section aria-label="Measured results" className="mt-6 rounded-xl bg-white p-4 shadow-sm sm:p-5">
+          <h2 className="font-semibold">How well it works</h2>
+          <div className="mt-3 grid gap-4 sm:grid-cols-3">
+            <div><p className="text-2xl font-bold">92.7%</p><p className="text-sm text-slate-600">field accuracy on noisy, OCR-style invoice text</p></div>
+            <div><p className="text-2xl font-bold">4 of 4</p><p className="text-sm text-slate-600">planted errors caught, with no false alarms on the clean set</p></div>
+            <div><p className="text-2xl font-bold">21 tests</p><p className="text-sm text-slate-600">backend tests covering extraction, validation and review</p></div>
+          </div>
+          <p className="mt-3 text-xs text-slate-500">
+            Measured on 16 synthetic German invoices written for this project.
+            Clean text scores 100% — treat that as an upper bound, not a
+            promise. No production accuracy is claimed yet.
+          </p>
+        </section>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#workspace" className="rounded-lg bg-slate-900 px-6 py-3 font-semibold text-white">
+            Open the demo workspace
+          </a>
+          <a href="https://github.com/Abdul-HaqZ/belegpilot" className="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold">
+            View the code
+          </a>
+        </div>
+        <p className="mt-4 max-w-2xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
+          Synthetic sample data only. Demo state resets on cold starts — do
+          not enter real invoices.
+        </p>
+        <footer className="mt-10 text-xs text-slate-500">Built by Abdul Haq Zulfiqar.</footer>
+      </main>
+    );
+  }
+
   return (
     <main className="mx-auto max-w-7xl p-4 sm:p-6">
-      <header className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">BelegPilot</h1>
-        <p className="mt-1 max-w-3xl text-slate-600">
-          German supplier invoices → validated structured data for
-          XRechnung/ZUGFeRD workflows, with a human review queue for
-          low-confidence fields. Extraction is deterministic-first and
-          evaluated field-by-field; demo invoices are synthetic.
-        </p>
-        <p className="mt-3 max-w-3xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
-          Live demo — synthetic sample data only. State is stored in
-          ephemeral serverless storage and resets on cold starts/redeploys;
-          do not enter real invoices.
-        </p>
+      <header className="sticky top-0 z-10 -mx-4 mb-6 border-b border-slate-200 bg-slate-100/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="#" className="text-lg font-bold tracking-tight">BelegPilot</a>
+          <nav aria-label="Workspace" className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-slate-600">
+            <a className="hover:text-slate-900" href="#intake">New invoice</a>
+            <a className="hover:text-slate-900" href="#queue">Review queue</a>
+            <a className="hover:text-slate-900" href="#review">Review</a>
+            <a className="hover:text-slate-900" href="#">Overview</a>
+          </nav>
+          <p className="ml-auto text-sm text-slate-500">
+            {invoices.length} invoices · {needsReview} need review · {approved} approved
+          </p>
+        </div>
       </header>
+      <p className="mb-6 max-w-3xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
+        Live demo — synthetic sample data only. State resets on cold
+        starts/redeploys; do not enter real invoices.
+      </p>
 
       {error && (
         <div role="alert" className="mb-4 rounded-lg border border-red-300 bg-red-50 p-3 text-red-800">
@@ -167,9 +247,9 @@ export default function ReviewApp() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[340px_1fr] [&>*]:min-w-0">
         {/* Intake + queue */}
-        <section className="space-y-6">
+        <section className="space-y-6" id="intake">
           <div className="rounded-xl bg-white p-4 shadow-sm">
             <h2 className="mb-3 font-semibold">New invoice</h2>
             <label className="mb-1 block text-sm text-slate-600" htmlFor="sample">
@@ -225,7 +305,7 @@ export default function ReviewApp() {
             </p>
           </div>
 
-          <div className="rounded-xl bg-white p-4 shadow-sm">
+          <div className="scroll-mt-24 rounded-xl bg-white p-4 shadow-sm" id="queue">
             <h2 className="mb-3 font-semibold">Review queue ({invoices.length})</h2>
             <ul className="space-y-2">
               {invoices.map((invoice) => (
@@ -258,7 +338,7 @@ export default function ReviewApp() {
         </section>
 
         {/* Detail / review */}
-        <section className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
+        <section className="scroll-mt-24 rounded-xl bg-white p-4 shadow-sm sm:p-6" id="review">
           {!selected ? (
             <p className="text-slate-500">Select or create an invoice to review it.</p>
           ) : (
@@ -315,7 +395,7 @@ export default function ReviewApp() {
                 </div>
               )}
 
-              <div className="grid gap-6 xl:grid-cols-2">
+              <div className="grid gap-6 xl:grid-cols-2 [&>*]:min-w-0">
                 <div>
                   <h3 className="mb-2 font-semibold">Extracted fields</h3>
                   <div className="space-y-3">
@@ -402,8 +482,8 @@ export default function ReviewApp() {
       </div>
 
       <footer className="mt-6 text-xs text-slate-500">
-        BelegPilot MVP — synthetic demo data, draft XML export (not certified
-        XRechnung/ZUGFeRD), pseudonymisation is not anonymisation. Built by
+        Synthetic demo data. The XML export is a draft, not certified
+        XRechnung/ZUGFeRD. Pseudonymisation is not anonymisation. Built by
         Abdul Haq Zulfiqar.
       </footer>
     </main>
